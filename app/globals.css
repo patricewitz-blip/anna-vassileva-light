@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-text: #020202;
+  --color-muted-bg: #F5F5F5;
+  --color-border: #EAEAEA;
+  --color-accent: #D35027;
+  --color-footer-bg: #0D0D0D;
+  --color-footer-text: #FFFFFF;
+}
+
+@layer base {
+  body {
+    @apply bg-av-bg text-av-text;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  
+  * {
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animated-underline {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  
+  .animated-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-accent);
+    transition: width 0.3s ease;
+  }
+  
+  .animated-underline:hover::after,
+  .animated-underline.active::after {
+    width: 100%;
+  }
+  
+  .gradient-sleep {
+    background: linear-gradient(135deg, 
+      rgba(255, 240, 245, 0.5) 0%, 
+      rgba(255, 255, 255, 1) 50%,
+      rgba(240, 245, 255, 0.3) 100%
+    );
+  }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.7s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(211, 80, 39, 0.2);
+  color: var(--color-text);
+}
